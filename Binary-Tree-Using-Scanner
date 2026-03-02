@@ -1,0 +1,52 @@
+Program:
+import java.util.Scanner;
+public class BinaryTreeUsingScanner {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter number of nodes: ");
+        int n = sc.nextInt();
+        char[] tree = new char[n];
+        System.out.println("Enter tree elements:");
+        for (int i = 0; i < n; i++) {
+            tree[i] = sc.next().charAt(0);
+        }
+        int indexOfF = -1;
+        for (int i = 0; i < n; i++) {
+            if (tree[i] == 'F') {
+                indexOfF = i;
+                break;
+            }
+        }
+        System.out.println("Root element: " + tree[0]);
+        if (indexOfF == -1) {
+            System.out.println("Element F not found in the tree");
+        } else {
+            if (indexOfF > 0) {
+                int parentIndex = (indexOfF - 1) / 2;
+                System.out.println("Parent of F: " + tree[parentIndex]);
+            }
+            int leftChildIndex = (2 * indexOfF) + 1;
+            if (leftChildIndex < n) {
+                System.out.println("Left child of F: " + tree[leftChildIndex]);
+            } else {
+                System.out.println("Left child of F: None");
+            }
+            int rightChildIndex = (2 * indexOfF) + 2;
+            if (rightChildIndex < n) {
+                System.out.println("Right child of F: " + tree[rightChildIndex]);
+            } else {
+                System.out.println("Right child of F: None");
+            }
+        }
+        sc.close();
+    }
+}
+
+
+Output:
+Enter number of nodes: 4
+Enter tree elements:
+2 4 1 8
+Root element: 2
+Element F not found in the tree
+
